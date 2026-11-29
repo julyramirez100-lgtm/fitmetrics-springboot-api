@@ -1,0 +1,13 @@
+========================================================================
+SERVICIO NACIONAL DE APRENDIZAJE (SENA)
+Programa: Análisis y Desarrollo de Software (ADSO) - Ficha: 228118
+Evidencia: GA7-220501096-AA3-EV01
+Proyecto: FitMetrics - Módulo de Mediciones Antropométricas (Spring Boot)
+Aprendiz: July Tatiana Ramírez Herrera
+========================================================================
+
+ENLACE DEL REPOSITORIO GIT (GitHub):
+https://github.com/julyramirez/fitmetrics-springboot-api
+
+Rama principal: main
+========================================================================
