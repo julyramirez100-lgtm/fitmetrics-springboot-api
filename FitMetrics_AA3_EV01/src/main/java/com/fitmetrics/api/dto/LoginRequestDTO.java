@@ -3,9 +3,7 @@ package com.fitmetrics.api.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-/**
- * DTO de entrada con las credenciales requeridas para el servicio de inicio de sesión.
- */
+// Datos de entrada para iniciar sesion
 public class LoginRequestDTO {
 
     @NotBlank(message = "El correo electrónico es obligatorio")

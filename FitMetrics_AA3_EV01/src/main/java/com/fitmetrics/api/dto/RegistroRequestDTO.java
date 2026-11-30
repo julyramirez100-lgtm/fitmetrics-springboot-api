@@ -4,9 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-/**
- * DTO de entrada con los datos personales y credenciales para registrar un usuario nuevo.
- */
+// Datos de entrada para el registro de un nuevo usuario
 public class RegistroRequestDTO {
 
     @NotBlank(message = "El nombre es obligatorio")

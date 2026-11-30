@@ -19,15 +19,12 @@ import java.time.LocalDateTime;
 import java.util.HexFormat;
 import java.util.UUID;
 
-/**
- * Servicio de negocio encargado del registro de usuarios y la verificación de credenciales
- * para el inicio de sesión en FitMetrics (Evidencia GA7-220501096-AA5-EV01).
- */
+// Servicio con la logica de registro y autenticacion de usuarios
 @Service
 public class AuthService {
 
     private static final Logger log = LoggerFactory.getLogger(AuthService.class);
-    private static final int ROL_ATLETA_POR_DEFECTO = 1;
+    private static final int ROL_ATLETA = 1;
 
     private final UsuarioRepository usuarioRepository;
 
@@ -35,19 +32,12 @@ public class AuthService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    /**
-     * Registra un nuevo usuario validando que el correo electrónico no exista previamente
-     * y almacenando su contraseña cifrada mediante SHA-256.
-     *
-     * @param request datos de registro enviados por el cliente
-     * @return respuesta con los datos del usuario creado y token de sesión
-     */
+    // Registra un usuario nuevo validando que el correo no exista previamente
     @Transactional
     public AuthResponseDTO registrarUsuario(RegistroRequestDTO request) {
         String emailNormalizado = request.getEmail().trim().toLowerCase();
         log.debug("Registrando usuario con email={}", emailNormalizado);
 
-        // Verificar unicidad del correo electrónico antes de persistir
         if (usuarioRepository.existsByEmail(emailNormalizado)) {
             throw new DuplicateEmailException("El correo ya se encuentra registrado: " + emailNormalizado);
         }
@@ -56,9 +46,10 @@ public class AuthService {
         nuevo.setNombre(request.getNombre().trim());
         nuevo.setApellido(request.getApellido().trim());
         nuevo.setEmail(emailNormalizado);
+        // Se guarda la contraseña cifrada en SHA-256
         nuevo.setPasswordHash(generarHashSha256(request.getPassword()));
         nuevo.setEstado("ACTIVO");
-        nuevo.setIdRolFk(ROL_ATLETA_POR_DEFECTO);
+        nuevo.setIdRolFk(ROL_ATLETA);
         nuevo.setCreadoEn(LocalDateTime.now());
 
         Usuario guardado = usuarioRepository.save(nuevo);
@@ -74,13 +65,7 @@ public class AuthService {
         );
     }
 
-    /**
-     * Autentica a un usuario validando existencia, estado activo y coincidencia de contraseña.
-     *
-     * @param request credenciales de acceso (correo y contraseña)
-     * @return respuesta con mensaje de autenticación satisfactoria si las credenciales coinciden
-     * @throws AuthenticationFailedException si el usuario no existe, está inactivo o la contraseña falla
-     */
+    // Verifica correo, estado activo y contraseña para permitir el ingreso
     @Transactional(readOnly = true)
     public AuthResponseDTO iniciarSesion(LoginRequestDTO request) {
         String emailNormalizado = request.getEmail().trim().toLowerCase();
@@ -90,12 +75,11 @@ public class AuthService {
                 .orElseThrow(() -> new AuthenticationFailedException(
                         "Error en la autenticación: credenciales inválidas"));
 
-        // Impedir acceso a cuentas inactivas o suspendidas
         if (!"ACTIVO".equalsIgnoreCase(usuario.getEstado())) {
             throw new AuthenticationFailedException("Error en la autenticación: usuario inactivo");
         }
 
-        // Comparar el hash SHA-256 de la contraseña ingresada contra el almacenado en BD
+        // Compara el hash ingresado contra el almacenado en la base de datos
         String hashIngresado = generarHashSha256(request.getPassword());
         if (!hashIngresado.equals(usuario.getPasswordHash())) {
             throw new AuthenticationFailedException("Error en la autenticación: credenciales inválidas");
@@ -112,12 +96,7 @@ public class AuthService {
         );
     }
 
-    /**
-     * Genera el resumen criptográfico SHA-256 en formato hexadecimal para una contraseña en texto plano.
-     *
-     * @param textoPlano contraseña sin cifrar
-     * @return cadena hexadecimal de 64 caracteres
-     */
+    // Genera el hash SHA-256 en formato hexadecimal
     private String generarHashSha256(String textoPlano) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");

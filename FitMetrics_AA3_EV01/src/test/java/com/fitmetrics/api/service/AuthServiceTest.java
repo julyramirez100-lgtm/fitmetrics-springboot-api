@@ -23,9 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-/**
- * Pruebas unitarias para verificar el comportamiento de registro e inicio de sesión en {@link AuthService}.
- */
+// Pruebas unitarias para el servicio AuthService
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
 

@@ -1,8 +1,6 @@
 package com.fitmetrics.api.exception;
 
-/**
- * Excepción lanzada al intentar registrar un usuario con un correo electrónico ya existente.
- */
+// Excepcion lanzada cuando se intenta registrar un correo ya existente
 public class DuplicateEmailException extends RuntimeException {
     public DuplicateEmailException(String message) {
         super(message);

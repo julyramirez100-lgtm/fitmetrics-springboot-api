@@ -13,37 +13,34 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Manejador global de excepciones REST para devolver respuestas JSON consistentes
- * ante errores de validación, recursos no encontrados, duplicados o fallos de autenticación.
- */
+// Manejo centralizado de excepciones para respuestas HTTP en formato JSON
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    /** Maneja consultas sobre recursos inexistentes (HTTP 404). */
+    // Recurso no encontrado (404)
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNotFound(ResourceNotFoundException ex) {
         log.warn("Registro no encontrado: {}", ex.getMessage());
         return buildError(HttpStatus.NOT_FOUND, "Not Found", ex.getMessage(), null);
     }
 
-    /** Maneja credenciales inválidas o usuarios inactivos en el inicio de sesión (HTTP 401). */
+    // Error de autenticacion en inicio de sesion (401)
     @ExceptionHandler(AuthenticationFailedException.class)
     public ResponseEntity<Map<String, Object>> handleAuthFailed(AuthenticationFailedException ex) {
         log.warn("Fallo de autenticacion: {}", ex.getMessage());
         return buildError(HttpStatus.UNAUTHORIZED, "Unauthorized", ex.getMessage(), false);
     }
 
-    /** Maneja intentos de registro con un correo ya existente (HTTP 409). */
+    // Correo duplicado al registrar usuario (409)
     @ExceptionHandler(DuplicateEmailException.class)
     public ResponseEntity<Map<String, Object>> handleDuplicateEmail(DuplicateEmailException ex) {
         log.warn("Conflicto de registro: {}", ex.getMessage());
         return buildError(HttpStatus.CONFLICT, "Conflict", ex.getMessage(), false);
     }
 
-    /** Maneja errores de validación de campos en DTOs con anotaciones Jakarta Validation (HTTP 400). */
+    // Errores de validacion en los datos de entrada (400)
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> fields = new HashMap<>();

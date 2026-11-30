@@ -1,8 +1,6 @@
 package com.fitmetrics.api.dto;
 
-/**
- * Objeto de transferencia de salida para las operaciones de registro e inicio de sesión.
- */
+// Datos de respuesta para los endpoints de registro e inicio de sesion
 public class AuthResponseDTO {
 
     private boolean autenticado;

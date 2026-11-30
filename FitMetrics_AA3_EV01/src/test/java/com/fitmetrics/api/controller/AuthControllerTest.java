@@ -21,9 +21,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-/**
- * Pruebas de capa web (MockMvc) para los endpoints de registro e inicio de sesión en {@link AuthController}.
- */
+// Pruebas de capa web para los endpoints de registro y login en AuthController
 @WebMvcTest(AuthController.class)
 @Import(GlobalExceptionHandler.class)
 class AuthControllerTest {

@@ -3,10 +3,7 @@ package com.fitmetrics.api.model;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-/**
- * Entidad JPA mapeada a la tabla {@code usuarios} de la base de datos {@code fit_metrics_db}.
- * Almacena los datos de identificación y credenciales de acceso para autenticación.
- */
+// Entidad JPA asociada a la tabla usuarios en fit_metrics_db
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
@@ -25,7 +22,7 @@ public class Usuario {
     @Column(name = "email", nullable = false, unique = true, length = 100)
     private String email;
 
-    /** Hash SHA-256 de la contraseña del usuario (nunca se almacena en texto plano). */
+    // Hash SHA-256 de la contraseña del usuario
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 
@@ -35,7 +32,7 @@ public class Usuario {
     @Column(name = "creado_en", nullable = false)
     private LocalDateTime creadoEn = LocalDateTime.now();
 
-    /** Rol por defecto (1 = ATLETA) requerido por la llave foránea id_rol_fk en MySQL. */
+    // Rol por defecto (1 = ATLETA) para cumplir la llave foranea en MySQL
     @Column(name = "id_rol_fk", nullable = false)
     private Integer idRolFk = 1;
 
