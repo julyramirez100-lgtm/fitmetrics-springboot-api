@@ -3,6 +3,10 @@ package com.fitmetrics.api.model;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+/**
+ * Entidad JPA mapeada a la tabla {@code usuarios} de la base de datos {@code fit_metrics_db}.
+ * Almacena los datos de identificación y credenciales de acceso para autenticación.
+ */
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
@@ -21,11 +25,19 @@ public class Usuario {
     @Column(name = "email", nullable = false, unique = true, length = 100)
     private String email;
 
+    /** Hash SHA-256 de la contraseña del usuario (nunca se almacena en texto plano). */
+    @Column(name = "password_hash", nullable = false, length = 255)
+    private String passwordHash;
+
     @Column(name = "estado", nullable = false)
     private String estado = "ACTIVO";
 
     @Column(name = "creado_en", nullable = false)
     private LocalDateTime creadoEn = LocalDateTime.now();
+
+    /** Rol por defecto (1 = ATLETA) requerido por la llave foránea id_rol_fk en MySQL. */
+    @Column(name = "id_rol_fk", nullable = false)
+    private Integer idRolFk = 1;
 
     public Usuario() {
     }
@@ -62,6 +74,14 @@ public class Usuario {
         this.email = email;
     }
 
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
     public String getEstado() {
         return estado;
     }
@@ -76,5 +96,13 @@ public class Usuario {
 
     public void setCreadoEn(LocalDateTime creadoEn) {
         this.creadoEn = creadoEn;
+    }
+
+    public Integer getIdRolFk() {
+        return idRolFk;
+    }
+
+    public void setIdRolFk(Integer idRolFk) {
+        this.idRolFk = idRolFk;
     }
 }

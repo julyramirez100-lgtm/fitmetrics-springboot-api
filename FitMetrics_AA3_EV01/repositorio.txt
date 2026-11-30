@@ -1,5 +1,5 @@
-Repositorio Git - Evidencia GA7-220501096-AA3-EV01
-Proyecto: FitMetrics (Módulo Spring Boot)
+Repositorio Git - Evidencias GA7-220501096-AA3-EV01 y GA7-220501096-AA5-EV01
+Proyecto: FitMetrics (API REST Autenticación y Mediciones - Spring Boot)
 Aprendiz: July Tatiana Ramírez Herrera
 
 URL del repositorio:
